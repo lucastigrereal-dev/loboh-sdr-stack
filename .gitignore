@@ -1,0 +1,9 @@
+config/.env
+*.pyc
+__pycache__/
+outputs/*.csv
+outputs/*.json
+!outputs/.gitkeep
+mission_control_report.json
+/tmp/
+.DS_Store

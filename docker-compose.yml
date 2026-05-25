@@ -1,0 +1,41 @@
+version: "3.8"
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: always
+    ports: ["5678:5678"]
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=loboh
+      - N8N_BASIC_AUTH_PASSWORD=loboh2026supremo
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./:/opt/loboh-sdr
+
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_DB: loboh_sdr
+      POSTGRES_USER: loboh
+      POSTGRES_PASSWORD: loboh2026supremo
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+
+  metabase:
+    image: metabase/metabase:latest
+    restart: always
+    ports: ["3000:3000"]
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: loboh_sdr
+      MB_DB_PORT: "5432"
+      MB_DB_USER: loboh
+      MB_DB_PASS: loboh2026supremo
+      MB_DB_HOST: postgres
+    depends_on: [postgres]
+
+volumes:
+  n8n_data:
+  postgres_data:
